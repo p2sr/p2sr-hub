@@ -1,12 +1,14 @@
 import { Logger } from "./Logger.ts";
 
 import { Hono } from "@hono/hono";
+import { compress } from "@hono/hono/compress";
 
 export class HonoWrapper {
 	private app: Hono;
 
 	constructor() {
 		this.app = new Hono();
+		this.app.use(compress());
 	}
 
 	getApp(): Hono {
